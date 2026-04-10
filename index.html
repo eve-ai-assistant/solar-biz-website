@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>Solar Biz | Enterprise AI Optimization Singapore</title>
+    <meta name="description" content="Singapore's premier AI optimization and business automation consultancy. We engineer precision artificial intelligence solutions for modern enterprises.">
+    <meta name="theme-color" content="#ffffff">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           1. DESIGN SYSTEM & CSS VARIABLES
+           ========================================================================== */
+        :root {
+            /* Singapore Professional Color Palette */
+            --sg-red: #ED2939;          /* Official Singapore Flag Red */
+            --sg-red-hover: #D12231;
+            --sg-red-light: rgba(237, 41, 57, 0.08);
+            
+            --slate-50:  #F8FAFC;       /* Off-white sections */
+            --slate-100: #F1F5F9;
+            --slate-200: #E2E8F0;       /* Subtle borders */
+            --slate-400: #94A3B8;
+            --slate-600: #475569;       /* Readable body text */
+            --slate-800: #1E293B;
+            --slate-900: #0F172A;       /* Near black for premium contrast */
+            --white:     #FFFFFF;
+            
+            /* Typography */
+            --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            
+            /* Layout Tokens */
+            --nav-height: 80px;
+            --max-width: 1200px;
+            --section-pad: 120px;
+            
+            /* Premium Shadow Hierarchy (Stripe/Apple inspired) */
+            --shadow-sm: 0 1px 2px 0 rgba(15, 23, 42, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(15, 23, 42, 0.05), 0 2px 4px -2px rgba(15, 23, 42, 0.05);
+            --shadow-lg: 0 12px 24px -4px rgba(15, 23, 42, 0.08), 0 4px 12px -4px rgba(15, 23, 42, 0.05);
+            --shadow-hover: 0 20px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.05);
+            --shadow-red: 0 4px 14px 0 rgba(237, 41, 57, 0.25);
+            
+            /* Animation Timing */
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+            --transition-fast: 0.2s var(--ease-out);
+            --transition-smooth: 0.4s var(--ease-out);
+            --transition-slow: 0.8s var(--ease-out);
+        }
+
+        /* ==========================================================================
+           2. CSS RESET & BASE CONFIGURATION
+           ========================================================================== */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-padding-top: var(--nav-height); /* Fixes anchor jump occlusion */
+            font-size: 16px;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            color: var(--slate-600);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden; /* Prevents mobile horizontal scroll */
+            width: 100%;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* Locks scroll when mobile menu is active */
+        body.nav-open {
+            overflow: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            color: var(--slate-900);
+            font-weight: 700;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: color var(--transition-fast);
+        }
+
+        ul { list-style: none; }
+        img, svg { max-width: 100%; display: block; }
+        button { font-family: inherit; border: none; background: none; cursor: pointer; }
+
+        /* Keyboard Accessibility Focus Ring */
+        :focus-visible {
+            outline: 2px solid var(--sg-red);
+            outline-offset: 4px;
+            border-radius: 4px;
+        }
+
+        /* ==========================================================================
+           3. UTILITIES & GLOBAL COMPONENTS
+           ========================================================================== */
+        .container {
+            width: 100%;
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .section { padding: var(--section-pad) 0; }
+        
+        .section-header {
+            max-width: 640px;
+            margin: 0 auto 64px auto;
+            text-align: center;
+        }
+
+        .text-gradient {
+            background: linear-gradient(135deg, var(--slate-900) 0%, var(--slate-600) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 16px;
+            background-color: var(--sg-red-light);
+            color: var(--sg-red);
+            border-radius: 100px;
+            font-size: 0.875rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+            border: 1px solid rgba(237, 41, 57, 0.1);
+        }
+
+        .badge-dot {
+            width: 8px; height: 8px;
+            background-color: var(--sg-red);
+            border-radius: 50%;
+            box-shadow: 0 0 8px var(--sg-red);
+        }
+
+        /* Interactive Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: all var(--transition-fast);
+            min-height: 48px; /* 48px Touch Target minimum */
+        }
+
+        .btn-primary {
+            background-color: var(--sg-red);
+            color: var(--white);
+            box-shadow: var(--shadow-red);
+        }
+
+        .btn-secondary {
+            background-color: var(--white);
+            color: var(--slate-900);
+            border: 1px solid var(--slate-200);
+            box-shadow: var(--shadow-sm);
+        }
+
+        /* Hover isolated to precision pointers */
+        @media (hover: hover) and (pointer: fine) {
+            .btn-primary:hover {
+                background-color: var(--sg-red-hover);
+                transform: translateY(-2px);
+                box-shadow: 0 6px 20px 0 rgba(237, 41, 57, 0.35);
+            }
+            .btn-secondary:hover {
+                border-color: var(--slate-400);
+                background-color: var(--slate-50);
+                transform: translateY(-2px);
+            }
+        }
+
+        /* GPU Accelerated Scroll Reveal Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity var(--transition-slow), transform var(--transition-slow);
+            will-change: transform, opacity; 
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+
+        /* ==========================================================================
+           4. NAVIGATION HEADER
+           ========================================================================== */
+        .header {
+            position: fixed;
+            top: 0; left: 0; width: 100%;
+            height: var(--nav-height);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            transition: all var(--transition-smooth);
+            background: rgba(255, 255, 255, 0);
+            border-bottom: 1px solid transparent;
+        }
+
+        /* Glassmorphism triggered via JS on scroll */
+        .header.scrolled {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--slate-200);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--slate-900);
+            letter-spacing: -0.03em;
+            z-index: 1001; 
+        }
+
+        .logo svg {
+            width: 32px; height: 32px;
+            color: var(--sg-red);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+        }
+
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--slate-600);
+            position: relative;
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .nav-link:hover { color: var(--slate-900); }
+            .nav-link::after {
+                content: '';
+                position: absolute;
+                bottom: -6px; left: 0;
+                width: 0; height: 2px;
+                background-color: var(--sg-red);
+                transition: width var(--transition-fast);
+            }
+            .nav-link:hover::after { width: 100%; }
+        }
+
+        /* Mobile Hamburger Toggle */
+        .hamburger {
+            display: none;
+            width: 48px; height: 48px; /* Touch target minimum */
+            padding: 12px; 
+            margin: -12px;
+            z-index: 1001;
+        }
+        
+        .hamburger-box {
+            width: 24px; height: 16px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .hamburger-inner, .hamburger-inner::before, .hamburger-inner::after {
+            width: 24px; height: 2px;
+            background-color: var(--slate-900);
+            position: absolute;
+            transition: transform 0.3s ease, opacity 0.3s ease;
+            border-radius: 2px;
+        }
+        .hamburger-inner { top: 50%; transform: translateY(-50%); }
+        .hamburger-inner::before { content: ''; top: -7px; left: 0; }
+        .hamburger-inner::after { content: ''; bottom: -7px; left: 0; }
+
+        .hamburger.active .hamburger-inner { background-color: transparent; }
+        .hamburger.active .hamburger-inner::before { transform: translateY(7px) rotate(45deg); }
+        .hamburger.active .hamburger-inner::after { transform: translateY(-7px) rotate(-45deg); }
+
+        /* ==========================================================================
+           5. HERO SECTION
+           ========================================================================== */
+        .hero {
+            position: relative;
+            min-height: 100dvh; /* Dynamic viewport height fix for iOS Safari */
+            display: flex;
+            align-items: center;
+            padding-top: var(--nav-height);
+            overflow: hidden;
+            background-color: var(--white);
+        }
+
+        /* Subtle Abstract Mesh Background */
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(circle at 90% 10%, rgba(237, 41, 57, 0.05) 0%, transparent 40%),
+                radial-gradient(circle at 10% 90%, rgba(15, 23, 42, 0.03) 0%, transparent 40%);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 64px;
+            align-items: center;
+        }
+
+        .hero-text h1 {
+            font-size: clamp(2.5rem, 5vw, 4.5rem);
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero-text p {
+            font-size: clamp(1.125rem, 2vw, 1.25rem);
+            margin-bottom: 40px;
+            max-width: 540px;
+            line-height: 1.7;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* Premium CSS & SVG AI Visual */
+        .hero-visual {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto;
+            aspect-ratio: 1/1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Abstract Node Animation */
+        .pulse-anim { animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        .spin-anim { transform-origin: 250px 250px; animation: spin 30s linear infinite; }
+        .spin-anim-reverse { transform-origin: 250px 250px; animation: spinReverse 40s linear infinite; }
+        .float-anim { animation: float 6s ease-in-out infinite; }
+
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+        @keyframes spinReverse { 100% { transform: rotate(-360deg); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+
+        /* ==========================================================================
+           6. SERVICES SECTION
+           ========================================================================== */
+        .services {
+            background-color: var(--slate-50);
+            border-top: 1px solid var(--slate-200);
+            border-bottom: 1px solid var(--slate-200);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 32px;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 20px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            transition: all var(--transition-smooth);
+            height: 100%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Subtle top highlight */
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 4px;
+            background: var(--sg-red);
+            opacity: 0;
+            transition: opacity var(--transition-fast);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .service-card:hover {
+                transform: translateY(-8px);
+                box-shadow: var(--shadow-hover);
+                border-color: transparent;
+            }
+            .service-card:hover::before { opacity: 1; }
+        }
+
+        .service-icon {
+            width: 56px; height: 56px;
+            background-color: var(--sg-red-light);
+            color: var(--sg-red);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+            flex-shrink: 0;
+        }
+
+        .service-icon svg { width: 28px; height: 28px; }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .service-card p {
+            margin-bottom: 24px;
+            flex-grow: 1; /* Pushes link to bottom naturally */
+        }
+
+        .service-link {
+            color: var(--sg-red);
+            font-weight: 600;
+            font-size: 0.95rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 0; /* Expanded touch target */
+        }
+
+        .service-link svg {
+            width: 16px; height: 16px;
+            transition: transform var(--transition-fast);
+        }
+
+        @media (hover: hover) and (pointer: fine) {
+            .service-card:hover .service-link svg { transform: translateX(6px); }
+        }
+
+        /* ==========================================================================
+           7. ABOUT SECTION (Dark Contrast)
+           ========================================================================== */
+        .about {
+            background-color: var(--slate-900);
+            color: var(--white);
+        }
+
+        .about h2 { color: var(--white); }
+        .about p { color: var(--slate-400); }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-top: 48px;
+            padding-top: 48px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .stat-item h4 {
+            font-size: 3.5rem;
+            color: var(--white);
+            margin-bottom: 4px;
+            line-height: 1;
+            letter-spacing: -0.04em;
+        }
+        
+        .stat-item h4 span { color: var(--sg-red); }
+
+        /* Premium Code Editor Graphic */
+        .code-window {
+            background: var(--slate-800);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            box-shadow: 0 25px 50px -12px rgba(0,0,0,0.5);
+            overflow: hidden;
+        }
+
+        .code-header {
+            background: rgba(0,0,0,0.2);
+            padding: 12px 16px;
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .code-dots {
+            display: flex; gap: 8px;
+        }
+        .code-dots span { width: 12px; height: 12px; border-radius: 50%; }
+        .code-dots .red { background: #FF5F56; }
+        .code-dots .yellow { background: #FFBD2E; }
+        .code-dots .green { background: #27C93F; }
+
+        .code-body {
+            padding: 24px;
+            font-family: var(--font-mono);
+            font-size: 0.875rem;
+            line-height: 1.7;
+            color: #E2E8F0;
+            overflow-x: auto;
+        }
+        .cb-keyword { color: #F87171; }
+        .cb-string { color: #A7F3D0; }
+        .cb-comment { color: #94A3B8; font-style: italic; }
+        .cb-function { color: #60A5FA; }
+
+        /* ==========================================================================
+           8. CONTACT SECTION & FORMS
+           ========================================================================== */
+        .contact { background-color: var(--white); }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            background: var(--slate-50);
+            border: 1px solid var(--slate-200);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+        }
+
+        .contact-info {
+            background: var(--slate-900);
+            color: var(--white);
+            padding: 64px;
+            position: relative;
+        }
+
+        .contact-info::after {
+            content: '';
+            position: absolute;
+            bottom: 0; right: 0;
+            width: 250px; height: 250px;
+            background: radial-gradient(circle, var(--sg-red) 0%, transparent 70%);
+            opacity: 0.15;
+            transform: translate(30%, 30%);
+            pointer-events: none;
+        }
+
+        .contact-info h3 { color: var(--white); font-size: 1.75rem; margin-bottom: 16px; }
+        .contact-info p { color: var(--slate-400); margin-bottom: 48px; }
+
+        .info-list {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+
+        .info-item {
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+
+        .info-icon {
+            color: var(--sg-red);
+            margin-top: 4px;
+        }
+        .info-icon svg { width: 24px; height: 24px; }
+
+        .info-text h4 { color: var(--white); font-size: 1rem; margin-bottom: 4px; }
+        .info-text p { color: var(--slate-400); font-size: 0.95rem; margin-bottom: 0; }
+
+        /* Custom Floating Label Form */
+        .form-container {
+            padding: 64px;
+            position: relative;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 24px;
+        }
+        
+        .form-group { position: relative; margin-bottom: 24px; }
+        .form-group.full { grid-column: 1 / -1; }
+
+        .form-control {
+            width: 100%;
+            padding: 24px 16px 8px; /* Extra top padding for floating label */
+            background: var(--white);
+            border: 1px solid var(--slate-200);
+            border-radius: 8px;
+            font-family: var(--font-sans);
+            font-size: 1rem;
+            color: var(--slate-900);
+            transition: all var(--transition-fast);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--sg-red);
+            box-shadow: 0 0 0 3px var(--sg-red-light);
+        }
+
+        textarea.form-control {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .form-label {
+            position: absolute;
+            left: 16px;
+            top: 16px;
+            font-size: 1rem;
+            color: var(--slate-400);
+            pointer-events: none;
+            transition: all var(--transition-fast);
+        }
+
+        /* Floating Label Logic - Fixes Autofill overlap bug */
+        .form-control:focus ~ .form-label,
+        .form-control:not(:placeholder-shown) ~ .form-label {
+            top: 6px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            color: var(--slate-600);
+        }
+
+        .form-control:focus ~ .form-label { color: var(--sg-red); }
+
+        /* Form Success UI Overlay */
+        .form-success {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: absolute;
+            inset: 0;
+            background: var(--slate-50);
+            padding: 40px;
+            animation: fadeIn 0.4s ease;
+            z-index: 10;
+        }
+        
+        .success-icon-box {
+            width: 80px; height: 80px;
+            background: #D1FAE5; color: #10B981;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            margin-bottom: 24px;
+        }
+        .success-icon-box svg { width: 40px; height: 40px; }
+        
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* ==========================================================================
+           9. FOOTER
+           ========================================================================== */
+        footer {
+            background-color: var(--slate-900);
+            color: var(--slate-400);
+            padding: 80px 0 40px;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 64px;
+            margin-bottom: 64px;
+        }
+
+        .footer-brand .logo { color: var(--white); margin-bottom: 16px; }
+        .footer-brand p { max-width: 320px; font-size: 0.95rem; }
+
+        .footer-col h4 { color: var(--white); font-size: 1rem; margin-bottom: 24px; }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-links a {
+            display: inline-block;
+            padding: 4px 0; /* Expanded touch target */
+            font-size: 0.95rem;
+        }
+        
+        @media (hover: hover) and (pointer: fine) {
+            .footer-links a:hover { color: var(--white); }
+        }
+
+        .footer-bottom {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 32px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.875rem;
+        }
+
+        /* ==========================================================================
+           10. RESPONSIVE ARCHITECTURE (Mobile Logic)
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .hero-content, .about-grid, .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+            .hero-content { text-align: center; }
+            .hero-text p { margin-left: auto; margin-right: auto; }
+            .hero-actions { justify-content: center; }
+            
+            .code-window { order: -1; } /* Code graphic above text on tablets */
+            .contact-info { padding: 48px; }
+            .form-container { padding: 48px; }
+            
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+        }
+
+        @media (max-width: 768px) {
+            :root {
+                --nav-height: 70px;
+                --section-pad: 80px;
+            }
+            
+            h1 { font-size: 2.5rem; }
+            .section-header { margin-bottom: 48px; }
+            
+            .form-grid { grid-template-columns: 1fr; }
+            .contact-info { padding: 40px 24px; }
+            .form-container { padding: 40px 24px; }
+            
+            .footer-grid { grid-template-columns: 1fr; gap: 40px; }
+            .footer-bottom { flex-direction: column; gap: 16px; text-align: center; }
+            
+            /* Mobile Navigation Implementation */
+            .nav-links {
+                position: fixed;
+                top: var(--nav-height);
+                left: 0;
+                width: 100%;
+                height: calc(100dvh - var(--nav-height));
+                background-color: var(--white);
+                flex-direction: column;
+                justify-content: flex-start;
+                padding: 40px 24px;
+                gap: 24px;
+                transform: translateX(100%);
+                transition: transform var(--transition-smooth);
+                border-top: 1px solid var(--slate-200);
+            }
+
+            .nav-links.active { transform: translateX(0); }
+            
+            .nav-links li { width: 100%; }
+            .nav-link {
+                display: block;
+                font-size: 1.25rem;
+                padding: 16px 0;
+                border-bottom: 1px solid var(--slate-50);
+                color: var(--slate-900);
+            }
+            
+            .nav-links .btn {
+                width: 100%;
+                margin-top: 16px;
+            }
+
+            .hamburger { display: block; }
+        }
+
+        /* ==========================================================================
+           11. ACCESSIBILITY: REDUCED MOTION OVERRIDE
+           ========================================================================== */
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            .reveal { opacity: 1; transform: none; transition: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="header" id="header">
+        <div class="container nav-wrapper">
+            <a href="#" class="logo" aria-label="Solar Biz Home">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="40" height="40" rx="8" fill="currentColor"/>
+                    <path d="M28.5 12L11.5 28.5M28.5 12V25.5M28.5 12H15" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                Solar Biz
+            </a>
+
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#services" class="nav-link">Capabilities</a></li>
+                    <li><a href="#about" class="nav-link">Company</a></li>
+                    <li><a href="#contact" class="nav-link">Contact</a></li>
+                    <li><a href="#contact" class="btn btn-primary">Start Optimization</a></li>
+                </ul>
+            </nav>
+
+            <button class="hamburger" id="hamburger" aria-label="Toggle Navigation" aria-expanded="false">
+                <span class="hamburger-box">
+                    <span class="hamburger-inner"></span>
+                </span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="container hero-content">
+                <div class="hero-text reveal">
+                    <div class="badge">
+                        <span class="badge-dot"></span>
+                        Singapore Enterprise AI
+                    </div>
+                    <h1>Scale Operations With <span class="text-gradient">Intelligent Automation</span>.</h1>
+                    <p>Singapore's premier AI optimization consultancy. We engineer bespoke artificial intelligence solutions that reduce operational overhead and outpace the market.</p>
+                    <div class="hero-actions">
+                        <a href="#contact" class="btn btn-primary">Book Consultation</a>
+                        <a href="#services" class="btn btn-secondary">Explore Solutions</a>
+                    </div>
+                </div>
+                
+                <div class="hero-visual reveal delay-200">
+                    <svg viewBox="0 0 500 500" width="100%" height="100%">
+                        <defs>
+                            <linearGradient id="redGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#ED2939" stop-opacity="0.2" />
+                                <stop offset="100%" stop-color="#ED2939" stop-opacity="0" />
+                            </linearGradient>
+                            <filter id="blur">
+                                <feGaussianBlur stdDeviation="8" />
+                            </filter>
+                        </defs>
+                        
+                        <circle cx="250" cy="250" r="180" fill="url(#redGlow)" class="pulse-anim" />
+                        
+                        <circle cx="250" cy="250" r="150" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="8 12" class="spin-anim" />
+                        <circle cx="250" cy="250" r="100" fill="none" stroke="#E2E8F0" stroke-width="2" stroke-dasharray="4 8" class="spin-anim-reverse" />
+                        
+                        <g class="float-anim">
+                            <rect x="210" y="210" width="80" height="80" rx="16" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5" />
+                            <circle cx="250" cy="250" r="12" fill="#ED2939" filter="url(#blur)" />
+                            <circle cx="250" cy="250" r="12" fill="#ED2939" />
+                            
+                            <path d="M 250 160 L 250 210" stroke="#ED2939" stroke-width="2" stroke-dasharray="4 4" />
+                            <path d="M 340 250 L 290 250" stroke="#ED2939" stroke-width="2" stroke-dasharray="4 4" />
+                            <path d="M 250 340 L 250 290" stroke="#ED2939" stroke-width="2" stroke-dasharray="4 4" />
+                            <path d="M 160 250 L 210 250" stroke="#ED2939" stroke-width="2" stroke-dasharray="4 4" />
+                            
+                            <circle cx="250" cy="160" r="8" fill="#0F172A" />
+                            <circle cx="340" cy="250" r="8" fill="#0F172A" />
+                            <circle cx="250" cy="340" r="8" fill="#0F172A" />
+                            <circle cx="160" cy="250" r="8" fill="#0F172A" />
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </section>
+
+        <section class="services section" id="services">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>End-to-End Intelligence</h2>
+                    <p>We deploy enterprise-grade machine learning to optimize workflows, ensuring rigorous data security and maximum ROI across your technology stack.</p>
+                </div>
+
+                <div class="services-grid">
+                    <div class="service-card reveal delay-100">
+                        <div class="service-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </div>
+                        <h3>Process Automation</h3>
+                        <p>Replace repetitive, high-volume administrative tasks with intelligent agents that adapt to your unique business logic over time.</p>
+                        <a href="#contact" class="service-link" aria-label="Deploy automation solutions">
+                            Deploy automation 
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                    </div>
+
+                    <div class="service-card reveal delay-200">
+                        <div class="service-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                            </svg>
+                        </div>
+                        <h3>Predictive Analytics</h3>
+                        <p>Harness fragmented enterprise data to accurately forecast market trends, supply chain disruptions, and shift in customer behavior.</p>
+                        <a href="#contact" class="service-link" aria-label="Explore predictive analytics">
+                            Analyze data 
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                    </div>
+
+                    <div class="service-card reveal delay-300">
+                        <div class="service-icon">
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                            </svg>
+                        </div>
+                        <h3>LLM Integration</h3>
+                        <p>Securely integrate and fine-tune Large Language Models on your proprietary corporate data with strict local compliance.</p>
+                        <a href="#contact" class="service-link" aria-label="Explore LLM models">
+                            Explore models 
+                            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="about section" id="about">
+            <div class="container about-grid">
+                
+                <div class="code-window reveal">
+                    <div class="code-header">
+                        <div class="code-dots">
+                            <span class="red"></span>
+                            <span class="yellow"></span>
+                            <span class="green"></span>
+                        </div>
+                    </div>
+                    <div class="code-body">
+                        <span class="cb-keyword">import</span> solarbiz<br><br>
+                        <span class="cb-comment"># Initialize secure AI pipeline</span><br>
+                        engine = solarbiz.<span class="cb-function">IntelligenceCore</span>(<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;region=<span class="cb-string">"sg-core-01"</span>,<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;compliance=<span class="cb-string">"strict"</span><br>
+                        )<br><br>
+                        <span class="cb-comment"># Optimize workflows</span><br>
+                        engine.<span class="cb-function">deploy_automation</span>(<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;zero_downtime=<span class="cb-keyword">True</span>,<br>
+                        &nbsp;&nbsp;&nbsp;&nbsp;max_roi=<span class="cb-keyword">True</span><br>
+                        )
+                    </div>
+                </div>
+
+                <div class="about-text reveal delay-200">
+                    <span class="badge" style="background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.2);">The Singapore Standard</span>
+                    <h2>Engineering precision.</h2>
+                    <p>Headquartered in Marina Bay, Solar Biz bridges the gap between cutting-edge academic AI and robust commercial reality. We don't just build algorithms; we architect reliable business solutions.</p>
+                    <p>Our team of machine learning engineers and business strategists ensure every deployment seamlessly integrates into your existing operations with zero disruption.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <h4>99.9<span>%</span></h4>
+                            <p>System Uptime</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>50<span>+</span></h4>
+                            <p>Enterprise Clients</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact section" id="contact">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>Initiate Transformation</h2>
+                    <p>Speak directly with our technical architects in Singapore to discuss your specific operational bottlenecks.</p>
+                </div>
+
+                <div class="contact-wrapper reveal delay-200">
+                    <div class="contact-info">
+                        <h3>Connect with us</h3>
+                        <p>We typically respond with a preliminary technical assessment within 24 hours.</p>
+                        
+                        <div class="info-list">
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                </div>
+                                <div class="info-text">
+                                    <h4>Headquarters</h4>
+                                    <p>Marina Bay Financial Centre<br>Singapore 018981</p>
+                                </div>
+                            </div>
+                            <div class="info-item">
+                                <div class="info-icon">
+                                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                                </div>
+                                <div class="info-text">
+                                    <h4>Email Desk</h4>
+                                    <p>enterprise@solarbiz.ai</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="form-container">
+                        <form id="contactForm">
+                            <div class="form-grid">
+                                <div class="form-group">
+                                    <input type="text" id="name" required class="form-control" placeholder=" " autocomplete="name">
+                                    <label class="form-label" for="name">Full Name</label>
+                                </div>
+                                <div class="form-group">
+                                    <input type="text" id="company" class="form-control" placeholder=" " autocomplete="organization">
+                                    <label class="form-label" for="company">Company</label>
+                                </div>
+                                <div class="form-group full">
+                                    <input type="email" id="email" required class="form-control" placeholder=" " autocomplete="email">
+                                    <label class="form-label" for="email">Work Email</label>
+                                </div>
+                                <div class="form-group full">
+                                    <textarea id="message" required class="form-control" placeholder=" "></textarea>
+                                    <label class="form-label" for="message">Project Scope</label>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary" style="width: 100%;">Submit Request</button>
+                        </form>
+
+                        <div id="formSuccess" class="form-success">
+                            <div class="success-icon-box">
+                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="3"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"></path></svg>
+                            </div>
+                            <h3 style="margin-bottom: 8px;">Transmission Received</h3>
+                            <p style="color: var(--slate-600);">Our lead architects will be in touch shortly.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+                            <rect width="40" height="40" rx="8" fill="currentColor"/>
+                            <path d="M28.5 12L11.5 28.5M28.5 12V25.5M28.5 12H15" stroke="white" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        Solar Biz
+                    </a>
+                    <p style="margin-top: 16px;">Empowering global enterprises with rigorous Singaporean AI engineering.</p>
+                </div>
+                
+                <div class="footer-col">
+                    <h4>Capabilities</h4>
+                    <div class="footer-links">
+                        <a href="#services">Process Automation</a>
+                        <a href="#services">Predictive Analytics</a>
+                        <a href="#services">Custom LLMs</a>
+                        <a href="#services">AI Auditing</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Company</h4>
+                    <div class="footer-links">
+                        <a href="#about">About Us</a>
+                        <a href="#">Careers</a>
+                        <a href="#">Case Studies</a>
+                        <a href="#contact">Contact</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; <span id="year"></span> Solar Biz Pte. Ltd. All rights reserved.</p>
+                <div style="display: flex; gap: 24px;">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Dynamic Year Output
+            document.getElementById('year').textContent = new Date().getFullYear();
+
+            // 2. Glassmorphism Header Scroll State
+            const header = document.getElementById('header');
+            const handleScroll = () => {
+                if (window.scrollY > 20) {
+                    header.classList.add('scrolled');
+                } else {
+                    header.classList.remove('scrolled');
+                }
+            };
+            window.addEventListener('scroll', handleScroll, { passive: true });
+            handleScroll(); // Initialize on load
+
+            // 3. Mobile Hamburger Menu Logic (Fixes bug #1, #6)
+            const hamburger = document.getElementById('hamburger');
+            const navLinks = document.getElementById('navLinks');
+            const body = document.body;
+            const mobileItems = document.querySelectorAll('.nav-link');
+
+            const toggleMenu = () => {
+                const isOpen = hamburger.classList.contains('active');
+                if (isOpen) {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('active');
+                    body.classList.remove('nav-open');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                } else {
+                    hamburger.classList.add('active');
+                    navLinks.classList.add('active');
+                    body.classList.add('nav-open');
+                    hamburger.setAttribute('aria-expanded', 'true');
+                }
+            };
+
+            hamburger.addEventListener('click', toggleMenu);
+
+            // Auto-close menu on link click to prevent menu trap
+            mobileItems.forEach(item => {
+                item.addEventListener('click', () => {
+                    if (hamburger.classList.contains('active')) toggleMenu();
+                });
+            });
+
+            // 4. Scroll Reveal Animations (Intersection Observer - Fixes bug #4)
+            const revealElements = document.querySelectorAll('.reveal');
+            
+            // rootMargin triggers slightly before element enters to prevent blank flashes
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -10% 0px"
+            };
+
+            const revealObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target); // Unobserve to prevent layout thrashing
+                    }
+                });
+            }, observerOptions);
+
+            revealElements.forEach(el => revealObserver.observe(el));
+
+            // 5. Contact Form SPA Handling (Fixes bug #7)
+            const contactForm = document.getElementById('contactForm');
+            const formSuccess = document.getElementById('formSuccess');
+            const submitBtn = contactForm.querySelector('button[type="submit"]');
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault(); // Stop standard HTML reload
+                
+                // UI Loading State
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'Encrypting & Sending...';
+                submitBtn.disabled = true;
+                submitBtn.style.opacity = '0.7';
+
+                // Simulate Network Request
+                setTimeout(() => {
+                    contactForm.style.opacity = '0';
+                    setTimeout(() => {
+                        contactForm.style.display = 'none';
+                        formSuccess.style.display = 'flex';
+                        
+                        // Clean up form in background
+                        contactForm.reset();
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                        submitBtn.style.opacity = '1';
+                        contactForm.style.opacity = '1';
+                    }, 300); // Wait for fade out
+                }, 1200);
+            });
+        });
+    </script>
+</body>
+</html>
